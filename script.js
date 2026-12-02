@@ -30,6 +30,7 @@ const SERVICES = [
   "Property Maintenance & Management",
   "General Home/Car/Property Repair & Maintenance",
   "Personal Shopping (shoes, outfits, cars)",
+  "Parts & Item Finder",
   "Project Supervision & Staffing",
   "Something else / not sure"
 ];
