@@ -1,8 +1,14 @@
 # Confidential Craftworks: website
 
-Single-page static site. No build step, no dependencies (Google Fonts only: Playfair Display + Inter, with system fallbacks).
+Single-page static site. No build step, no dependencies (Google Fonts only: Lobster Two + Grenze Gotisch, with system fallbacks).
 
 Tagline: "Services in Confidence."
+
+## Look and feel
+- Background: cobalt/royal blue with fades into lighter blues and electric teal, built from stacked "zones" in `styles.css`. Each section is `zone-dark` (light text, dark glass panels) or `zone-light` (dark text, light glass panels), alternating down the page, with a slow light-pool drift (disabled when the visitor prefers reduced motion).
+- To flip a section's light/dark, change `zone-dark` / `zone-light` on its `<section>`; text, buttons, form fields and panels follow automatically.
+- Fonts: Lobster Two (bold italic script) for the wordmark and titles, with a chrome gradient that follows the zone; Grenze Gotisch for everything else.
+- Logo slot: the header has `<span class="logo-slot">` holding the CC monogram. Replace the svg with `<img src="logo.png" alt="...">`. There is also a hidden hero slot (`.hero-logo-slot`); remove its `hidden` attribute to use it.
 
 ## Files
 - `index.html`: all content and sections
