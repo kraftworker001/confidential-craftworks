@@ -1,6 +1,6 @@
 # Confidential Craftworks: website
 
-Single-page static site. No build step, no dependencies (Google Fonts only: Fraunces + Inter, with system fallbacks).
+Single-page static site. No build step, no dependencies (Google Fonts only: Playfair Display + Inter, with system fallbacks).
 
 Tagline: "Services in Confidence."
 
