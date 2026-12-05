@@ -11,6 +11,7 @@ Tagline: "Services in Confidence."
 - Logo slot: the header has `<span class="logo-slot">` holding the CC monogram. Replace the svg with `<img src="logo.png" alt="...">`. There is also a hidden hero slot (`.hero-logo-slot`); remove its `hidden` attribute to use it.
 
 ## Files
+- Featured section after the hero: “The jobs others turn down,” a glass panel with a chrome script header.
 - `index.html`: all content and sections
 - `styles.css`: design (colors/fonts in `:root` variables at the top)
 - `script.js`: mobile nav, form summaries, copy buttons, brand name
