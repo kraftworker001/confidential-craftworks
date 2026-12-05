@@ -8,7 +8,7 @@ Tagline: "Services in Confidence."
 - Background: two dark tones that bleed into each other like smoke — `zone-blue` (cobalt/royal blue melting into black) and `zone-gray` (rich charcoal). All text is light silver on dark. Teal and lime are reserved for small glints, edges, focus rings and buttons. Fades are irregular (offset gradients, a grain, drifting ink-blobs) and respect `prefers-reduced-motion`.
 - To flip a section's tone, change `zone-blue` / `zone-gray` on its `<section>`; panels follow automatically. Text stays light on both.
 - Fonts: Lobster Two (bold italic script) for the wordmark and titles, with a silver chrome gradient and a faint cobalt/teal glow; Grenze Gotisch for everything else.
-- Logo slot: the header has `<span class="logo-slot">` holding the CC monogram. Replace the svg with `<img src="logo.png" alt="...">`. There is also a hidden hero slot (`.hero-logo-slot`); remove its `hidden` attribute to use it.
+- Logo: the hero shows the full badge (`logo-800.webp` / `logo-800.jpg`, with `logo.jpg` as the 1024px original). The header and favicon use `logo-mark.png`, a tight circular crop of the shh-hand center. The Open Graph image is the full `logo.jpg` on GitHub Pages.
 
 ## Files
 - Featured section after the hero: “The jobs others turn down,” a glass panel with a chrome script header.
@@ -32,7 +32,7 @@ Every on-page placeholder is wrapped in `<span class="placeholder">…</span>` a
 | `[BUSINESS HOURS]` | Footer |
 | `[SOCIAL MEDIA LINKS]` | Footer |
 | Canonical / `og:url` | Commented-out placeholder in `<head>`: `https://confidentialcraftworks.com` (domain not registered yet) |
-| `[SOCIAL SHARE IMAGE URL]` | Commented-out `og:image` meta tag in `<head>` |
+| Open Graph image | Set to `https://kraftworker001.github.io/confidential-craftworks/logo.jpg` |
 
 Once real values are in, remove the `placeholder` class (or the span) so the yellow highlight goes away. Uncomment the canonical and `og:url` tags only after the domain is registered and the site is live there.
 

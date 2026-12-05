@@ -443,10 +443,9 @@ a:hover { color: var(--link-hover); }
 .site-header.scrolled { border-color: rgba(143,239,255,.42); box-shadow: 0 6px 22px rgba(0,10,40,.4); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); gap: 1rem; }
 .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--fg-strong); }
-/* LOGO SLOT: swap the monogram svg for <img src="logo.png" alt="..."> and it scales to fit */
-.logo-slot { display: inline-flex; align-items: center; justify-content: center; height: 46px; min-width: 46px; flex: none; }
-.logo-slot img, .logo-slot svg { height: 100%; width: auto; max-width: 160px; object-fit: contain; }
-.brand-mark { width: 44px; height: 44px; flex: none; }
+/* Header mark: circular crop of the logo's center (the shh hand and lips) */
+.logo-slot { display: inline-flex; align-items: center; justify-content: center; height: 46px; width: 46px; flex: none; }
+.logo-slot img { height: 46px; width: 46px; object-fit: cover; border-radius: 50%; display: block; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-name { font-size: 1.75rem; line-height: 1.15; }
 .brand-tag { font-family: var(--font-gothic); font-size: .95rem; font-weight: 700; color: var(--fg-muted); letter-spacing: .04em; }
@@ -472,8 +471,13 @@ a:hover { color: var(--link-hover); }
 
 /* ---------- Hero ---------- */
 .hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: center; position: relative; z-index: 1; }
-.hero-logo-slot { height: 96px; margin-bottom: 1rem; }
-.hero-logo-slot img { height: 100%; width: auto; }
+.hero-logo-slot { width: min(380px, 90%); height: auto; margin: 0 0 1.15rem; }
+.hero-logo-slot picture, .hero-logo-slot img { display: block; width: 100%; height: auto; }
+/* The WebP is pre-masked: the black field around the badge is transparent
+   with a soft smoked edge so it blends into the hero. */
+@media (max-width: 960px) {
+  .hero-logo-slot { width: min(320px, 82%); margin-inline: auto; }
+}
 .hero h1 em { font-style: italic; background-image: var(--chrome-bright); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding: 0 .14em .1em 0; }
 .lead { font-size: clamp(1.2rem, 1.7vw, 1.35rem); color: var(--fg); max-width: 36em; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.75rem 0; }
