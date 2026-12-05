@@ -3,23 +3,26 @@
    Colors and fonts live in :root so a palette change is a one-stop edit.
 
    LAYOUT OF THE COLOR SYSTEM
-   The page is a cobalt-to-teal "metallic blue surface" built from stacked
-   ZONES. Each section is either:
-     .zone-dark  = deep cobalt, light text, dark glass panels
-     .zone-light = light teal / ice blue, dark text, light glass panels
-   Zones alternate down the page and every zone fades into the same mid
-   cobalt seam colour at its top and bottom edge, so there are no hard lines.
-   Text colours, headings (chrome), buttons, inputs and panels all read their
-   colours from the zone's variables, so text is always dark on the light
-   spots and light on the dark spots.
-   Fonts: Lobster Two (bold italic script) for the wordmark + titles,
-   Grenze Gotisch (bold Gothic) for everything else.
+   The page is a dark, smoky field of two tones that bleed into each other:
+     .zone-blue  = cobalt / royal blue whose lighter areas melt into black
+     .zone-gray  = rich charcoal gray with smoky variation
+   All text is light (silver / near-white) on dark. Teal and lime are reserved
+   for small glints, edges, focus rings and buttons — not as fills.
+   Fades are organic and irregular (offset radials, a conic wash, a tiled
+   SVG noise grain, and blurred ink-blobs that drift at different speeds).
+   Blue bleeds across section borders into black and gray like smoke.
+   Fonts: Lobster Two (bold italic script, silver chrome) for the wordmark
+   and titles; Grenze Gotisch (bold Gothic) for everything else.
    ========================================================== */
 :root {
   --deep: #062A73;
   --cobalt: #0A3FA8;
   --royal: #1450C8;
-  --edge: #0F4CC0;
+  --black: #000000;
+  --void: #05070C;
+  --charcoal: #1C1E22;
+  --charcoal-2: #26292E;
+  --charcoal-3: #2C3036;
   --teal: #2EC5F0;
   --aqua: #5FE3F5;
   --ice: #8FEFFF;
@@ -27,93 +30,66 @@
   --lime-soft: #7CFC3A;
   --navy-ink: #03123A;
   --white: #FFFFFF;
-  --blue-teal: linear-gradient(135deg, #0A3FA8 0%, #1450C8 40%, #2EC5F0 78%, #5FE3F5 100%);
-  --brushed-dark: repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px);
-  --brushed-light: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, transparent 1px 3px);
+  --silver: #EEF1F5;
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --radius: 14px;
   --radius-lg: 22px;
   --font-script: "Lobster Two", "Yesteryear", "Brush Script MT", cursive;
   --font-gothic: "Grenze Gotisch", "Grenze", Georgia, "Times New Roman", serif;
   --header-h: 72px;
-  --seam: 80px;
+  /* Shared silver chrome with a faint cobalt / teal glow */
+  --chrome: linear-gradient(180deg, #FFFFFF 0%, #EEF4FF 20%, #B7C9E8 44%, #FFFFFF 56%, #D3E0F6 74%, #A9BCE0 100%);
+  --chrome-bright: linear-gradient(180deg, #FFFFFF 0%, #F4FBFF 38%, #D2E4F8 62%, #C5D8F0 100%);
+  --chrome-shadow: drop-shadow(0 1px 1px rgba(0,0,0,.9)) drop-shadow(0 0 10px rgba(10,63,168,.45)) drop-shadow(0 0 18px rgba(46,197,240,.22));
 }
 
-/* ---------- Zone variables: this is where text adapts to the background ---------- */
-.zone-dark, .site-header {
-  --fg: #F2F8FF;
+/* ---------- Shared light-on-dark text (both zone types) ---------- */
+.zone, .site-header {
+  --fg: #EEF1F5;
   --fg-strong: #FFFFFF;
-  --fg-muted: #E1EEFF;
+  --fg-muted: #C5CCD6;
   --accent: #8FEFFF;
   --link: #8FEFFF;
   --link-hover: #FFFFFF;
-  --rule: rgba(143,239,255,.28);
-  --panel: rgba(3,20,66,.60);
-  --panel-2: rgba(3,20,66,.78);
-  --panel-border: rgba(143,239,255,.32);
-  --panel-shadow: 0 1px 2px rgba(0,10,40,.4), 0 14px 34px rgba(0,10,40,.38);
-  --icon-bg: rgba(143,239,255,.12);
+  --rule: rgba(143,239,255,.22);
+  --panel: rgba(3,12,36,.66);
+  --panel-2: rgba(3,12,36,.82);
+  --panel-border: rgba(143,239,255,.26);
+  --panel-shadow: 0 1px 2px rgba(0,0,0,.5), 0 14px 34px rgba(0,0,0,.38);
+  --icon-bg: rgba(143,239,255,.10);
   --icon-stroke: #8FEFFF;
   --bullet: #8FEFFF;
-  --input-bg: rgba(2,14,48,.72);
-  --input-border: rgba(143,239,255,.42);
-  --input-fg: #F2F8FF;
-  --input-ph: #BCD6F7;
-  --check-on-bg: rgba(143,239,255,.20);
+  --input-bg: rgba(2,8,24,.78);
+  --input-border: rgba(143,239,255,.36);
+  --input-fg: #EEF1F5;
+  --input-ph: #A9B6C8;
+  --check-on-bg: rgba(143,239,255,.18);
   --check-on-border: #8FEFFF;
   --accent-ctl: #5FE3F5;
   --btn-bg: linear-gradient(135deg, #5FE3F5 0%, #2EC5F0 46%, #8FEFFF 100%);
   --btn-fg: #03123A;
-  --btn-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 0 rgba(0,40,100,.22), 0 6px 16px rgba(0,10,40,.35);
+  --btn-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 0 rgba(0,40,100,.22), 0 6px 16px rgba(0,0,0,.4);
   --ghost-border: #8FEFFF;
-  --ghost-fg: #F2F8FF;
-  --ghost-hover-bg: rgba(143,239,255,.14);
+  --ghost-fg: #EEF1F5;
+  --ghost-hover-bg: rgba(143,239,255,.12);
   --danger: #FFB4A8;
   --danger-bg: rgba(70,8,18,.78);
   --danger-border: #FF8A7A;
   --focus: #9BFF2E;
   --step-num: #9BFF2E;
-  --chrome: linear-gradient(180deg, #FFFFFF 0%, #EEF4FF 20%, #B7C9E8 44%, #FFFFFF 56%, #D3E0F6 74%, #A9BCE0 100%);
-  --chrome-bright: linear-gradient(180deg, #FFFFFF 0%, #DDFBFF 38%, #8FEFFF 72%, #5FE3F5 100%);
-  --chrome-shadow: drop-shadow(0 1px 1px rgba(0,10,40,.85)) drop-shadow(0 0 12px rgba(46,197,240,.38));
   color: var(--fg);
 }
-.zone-light {
-  --fg: #03123A;
-  --fg-strong: #02102E;
-  --fg-muted: #0B2A6B;
-  --accent: #062A73;
-  --link: #062A73;
-  --link-hover: #03123A;
-  --rule: rgba(6,42,115,.22);
-  --panel: rgba(255,255,255,.62);
-  --panel-2: rgba(255,255,255,.80);
-  --panel-border: rgba(6,42,115,.24);
-  --panel-shadow: 0 1px 2px rgba(6,42,115,.12), 0 14px 34px rgba(6,42,115,.18);
-  --icon-bg: rgba(10,63,168,.10);
-  --icon-stroke: #0A3FA8;
-  --bullet: #0A3FA8;
-  --input-bg: rgba(255,255,255,.86);
-  --input-border: rgba(6,42,115,.42);
-  --input-fg: #03123A;
-  --input-ph: #234A8C;
-  --check-on-bg: rgba(10,63,168,.14);
-  --check-on-border: #0A3FA8;
-  --accent-ctl: #0A3FA8;
-  --btn-bg: linear-gradient(135deg, #062A73 0%, #0A3FA8 52%, #1450C8 100%);
-  --btn-fg: #FFFFFF;
-  --btn-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,10,40,.3), 0 6px 16px rgba(6,42,115,.3);
-  --ghost-border: #062A73;
-  --ghost-fg: #03123A;
-  --ghost-hover-bg: rgba(6,42,115,.10);
-  --danger: #A3160B;
-  --danger-bg: rgba(255,255,255,.88);
-  --danger-border: #B3261E;
-  --focus: #062A73;
-  --step-num: #062A73;
-  --chrome: linear-gradient(180deg, #02113A 0%, #0A2A6B 24%, #2F4F8F 46%, #0A1F55 58%, #051540 100%);
-  --chrome-bright: var(--chrome);
-  --chrome-shadow: drop-shadow(0 1px 0 rgba(255,255,255,.65)) drop-shadow(0 3px 8px rgba(3,18,58,.22));
-  color: var(--fg);
+/* Charcoal zones: same light type, glass tinted to gray rather than navy */
+.zone-gray {
+  --rule: rgba(210,216,224,.16);
+  --panel: rgba(16,18,22,.72);
+  --panel-2: rgba(12,14,18,.86);
+  --panel-border: rgba(210,216,224,.18);
+  --panel-shadow: 0 1px 2px rgba(0,0,0,.5), 0 14px 34px rgba(0,0,0,.4);
+  --icon-bg: rgba(200,210,220,.08);
+  --input-bg: rgba(10,11,13,.82);
+  --input-border: rgba(200,208,216,.28);
+  --check-on-bg: rgba(143,239,255,.14);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -123,15 +99,15 @@ body {
   margin: 0;
   font-family: var(--font-gothic);
   font-weight: 600;
-  color: #F2F8FF;
-  background: var(--edge);
+  color: var(--silver);
+  background: var(--void);
   line-height: 1.6;
   font-size: 1.15rem;
   -webkit-font-smoothing: antialiased;
 }
 img, svg { display: block; max-width: 100%; }
 
-/* ---------- Titles: thick script with a chrome treatment that follows the zone ---------- */
+/* ---------- Titles: silver chrome with a faint cobalt / teal glow ---------- */
 h1, h2, .brand-name, .footer-brand, .chrome-text {
   font-family: var(--font-script);
   font-style: italic;
@@ -153,7 +129,7 @@ a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; 
 a:hover { color: var(--link-hover); }
 :focus-visible { outline: 3px solid var(--focus, #9BFF2E); outline-offset: 3px; border-radius: 6px; }
 
-.container { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
+.container { width: min(1160px, 100% - 2.5rem); margin-inline: auto; position: relative; z-index: 1; }
 .narrow { width: min(820px, 100% - 2.5rem); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip-link { position: absolute; left: 1rem; top: -100px; background: var(--deep); color: #FFFFFF; padding: .6rem 1rem; border-radius: 8px; z-index: 100; border: 1px solid var(--ice); }
@@ -162,79 +138,294 @@ a:hover { color: var(--link-hover); }
 /* Placeholders stay visible on every zone; original text unchanged */
 .placeholder { background: var(--lime); color: var(--navy-ink); border: 1px dashed var(--deep); padding: 0 .3em; border-radius: 4px; font-weight: 800; white-space: nowrap; text-decoration: none; }
 
-/* ---------- Zones: metallic blue surface ---------- */
+/* ---------- Zones: irregular smoke of blue, black and charcoal ---------- */
 .zone {
   position: relative;
-  isolation: isolate;
   overflow: hidden;
   padding-block: clamp(4.5rem, 9vw, 7.5rem);
 }
-/* Soft light pools + a faint brushed-metal highlight that drift slowly together */
+.zone-blue {
+  background-color: var(--void);
+  background-image:
+    var(--ink-a, radial-gradient(ellipse 80% 55% at 18% 70%, rgba(10,63,168,.92) 0%, rgba(6,42,115,.4) 42%, transparent 72%)),
+    var(--ink-b, radial-gradient(ellipse 50% 80% at 88% 28%, rgba(20,80,200,.55) 0%, transparent 68%)),
+    var(--ink-c, radial-gradient(ellipse 70% 45% at 58% 100%, rgba(6,42,115,.7) 0%, transparent 70%)),
+    var(--ink-d, conic-gradient(from 210deg at 30% 40%, transparent 0 55%, rgba(10,63,168,.22) 68%, transparent 82%)),
+    var(--ink-e, none),
+    linear-gradient(180deg, #000000 0%, #05070C 100%);
+  background-repeat: no-repeat;
+}
+.zone-gray {
+  background-color: var(--charcoal);
+  background-image:
+    var(--ink-a, radial-gradient(ellipse 70% 60% at 78% 30%, #2C3036 0%, transparent 70%)),
+    var(--ink-b, radial-gradient(ellipse 55% 75% at 12% 80%, #26292E 0%, transparent 68%)),
+    var(--ink-c, radial-gradient(ellipse 80% 40% at 40% -8%, rgba(10,63,168,.38) 0%, transparent 70%)),
+    var(--ink-d, radial-gradient(ellipse 40% 30% at 92% 100%, rgba(5,7,12,.7) 0%, transparent 70%)),
+    linear-gradient(165deg, #1C1E22 0%, #212428 48%, #1A1C20 100%);
+  background-repeat: no-repeat;
+}
+
+/* Grain lives on the section, not on the blob layer (so blob opacity stays honest) */
 .zone::before {
   content: "";
   position: absolute;
-  inset: -25% -15%;
-  z-index: -1;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
-  background:
-    linear-gradient(105deg, transparent 38%, var(--sheen) 50%, transparent 62%),
-    radial-gradient(closest-side, var(--pool-a), transparent) 15% 25% / 55% 60% no-repeat,
-    radial-gradient(closest-side, var(--pool-b), transparent) 85% 70% / 50% 55% no-repeat,
-    radial-gradient(closest-side, var(--pool-c), transparent) 55% 5% / 40% 45% no-repeat;
-  will-change: transform;
+  background-image: var(--noise);
+  background-size: 180px 180px;
+  opacity: .09;
 }
-/* Static seam: every zone fades into the same mid-cobalt at its top and bottom edge */
+/* Irregular top/bottom smoke veils — unique per section, never a flat band */
 .zone::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, var(--edge) 0, transparent var(--seam), transparent calc(100% - var(--seam)), var(--edge) 100%);
+  background:
+    var(--bleed-top, none),
+    var(--bleed-bot, none);
+  background-repeat: no-repeat;
 }
+/* Drifting ink blobs. Kept inside the section so they cannot cover a neighbor's text. */
+.zone-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.zone-fx::before,
+.zone-fx::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  filter: blur(52px);
+}
+.zone-fx::before {
+  width: var(--blob-w, 62%);
+  height: var(--blob-h, 70%);
+  left: var(--blob-x, 8%);
+  top: var(--blob-y, 18%);
+  border-radius: 68% 32% 71% 29% / 38% 62% 44% 56%;
+  background: var(--blob, rgba(10,63,168,.48));
+}
+.zone-fx::after {
+  width: var(--wisp-w, 38%);
+  height: var(--wisp-h, 48%);
+  left: var(--wisp-x, 62%);
+  top: var(--wisp-y, 52%);
+  border-radius: 29% 71% 40% 60% / 64% 26% 74% 36%;
+  background: var(--wisp, rgba(0,0,0,.55));
+}
+.zone-gray .zone-fx::before { --blob: rgba(44,48,54,.72); }
+.zone-gray .zone-fx::after { --wisp: rgba(10,63,168,.32); }
+
 @media (prefers-reduced-motion: no-preference) {
-  .zone::before { animation: cc-drift 64s ease-in-out infinite alternate; }
-  .zone:nth-child(even)::before { animation-duration: 82s; animation-direction: alternate-reverse; }
+  .zone-fx::before { animation: cc-ink-a var(--dur-a, 58s) ease-in-out infinite alternate; }
+  .zone-fx::after  { animation: cc-ink-b var(--dur-b, 73s) ease-in-out infinite alternate-reverse; }
 }
-@keyframes cc-drift {
-  0%   { transform: translate3d(-3%, -2%, 0) scale(1); }
-  100% { transform: translate3d(3%, 3%, 0) scale(1.1); }
+@keyframes cc-ink-a {
+  0%   { transform: translate3d(-4%, -3%, 0) scale(1) rotate(-3deg); }
+  100% { transform: translate3d(6%, 5%, 0) scale(1.14) rotate(4deg); }
+}
+@keyframes cc-ink-b {
+  0%   { transform: translate3d(5%, 4%, 0) scale(1.1) rotate(5deg); }
+  100% { transform: translate3d(-6%, -5%, 0) scale(.92) rotate(-4deg); }
 }
 
-.zone-dark {
-  --pool-a: rgba(143,239,255,.08);
-  --pool-b: rgba(95,227,245,.06);
-  --pool-c: rgba(255,255,255,.035);
-  --sheen: rgba(255,255,255,.05);
-  background:
-    var(--brushed-dark),
-    radial-gradient(60% 55% at var(--x1, 86%) var(--y1, 16%), rgba(95,227,245,.19) 0, transparent 70%),
-    radial-gradient(55% 60% at var(--x2, 8%) var(--y2, 92%), rgba(46,197,240,.12) 0, transparent 70%),
-    radial-gradient(90% 80% at var(--x3, 30%) var(--y3, 45%), #0A3FA8 0, transparent 78%),
-    linear-gradient(165deg, #0C47B8 0%, #08368F 40%, #062A73 75%, #0A3FA8 100%);
+/* ---- Per-section ink: each one is composed differently so the page never repeats ---- */
+.hero {
+  --bleed-top: radial-gradient(ellipse 50% 22% at 80% 0%, #000 0%, transparent 72%);
+  --bleed-bot:
+    radial-gradient(ellipse 34% 34% at 12% 100%, #1C1E22 0%, transparent 72%),
+    radial-gradient(ellipse 28% 48% at 42% 100%, #000 0%, transparent 70%),
+    radial-gradient(ellipse 46% 26% at 78% 100%, #1C1E22 0%, transparent 72%),
+    radial-gradient(ellipse 18% 20% at 96% 100%, rgba(10,63,168,.35) 0%, transparent 70%);
+  --ink-a: radial-gradient(ellipse 95% 70% at 12% 78%, rgba(10,63,168,.95) 0%, rgba(6,42,115,.45) 40%, transparent 72%);
+  --ink-b: radial-gradient(ellipse 48% 90% at 92% 8%, rgba(0,0,0,.9) 0%, transparent 68%);
+  --ink-c: radial-gradient(ellipse 60% 40% at 70% 100%, rgba(20,80,200,.5) 0%, transparent 70%);
+  --ink-d: conic-gradient(from 160deg at 24% 36%, transparent 0 60%, rgba(10,63,168,.2) 72%, transparent 86%);
+  --ink-e: radial-gradient(ellipse 22% 12% at 28% 72%, rgba(46,197,240,.16) 0%, transparent 70%);
+  --blob: rgba(20,80,200,.4);
+  --blob-w: 70%; --blob-h: 78%; --blob-x: -8%; --blob-y: 22%;
+  --wisp: rgba(0,0,0,.6);
+  --wisp-w: 44%; --wisp-h: 52%; --wisp-x: 64%; --wisp-y: -6%;
+  --dur-a: 52s; --dur-b: 81s;
 }
-.zone-light {
-  --pool-a: rgba(255,255,255,.46);
-  --pool-b: rgba(143,239,255,.50);
-  --pool-c: rgba(255,255,255,.30);
-  --sheen: rgba(255,255,255,.34);
-  background:
-    var(--brushed-light),
-    radial-gradient(55% 60% at var(--x1, 12%) var(--y1, 30%), rgba(255,255,255,.55) 0, transparent 70%),
-    radial-gradient(60% 60% at var(--x2, 88%) var(--y2, 75%), rgba(143,239,255,.90) 0, transparent 70%),
-    linear-gradient(160deg, #2EC5F0 0%, #5FE3F5 45%, #3FD0F4 100%);
+#jobs-others-turn-down {
+  --bleed-top:
+    radial-gradient(ellipse 36% 40% at 14% 0%, rgba(10,63,168,.55) 0%, transparent 72%),
+    radial-gradient(ellipse 26% 52% at 44% 0%, #000 0%, transparent 70%),
+    radial-gradient(ellipse 42% 28% at 80% 0%, rgba(6,42,115,.4) 0%, transparent 72%),
+    radial-gradient(ellipse 16% 22% at 98% 0%, #05070C 0%, transparent 70%);
+  --bleed-bot:
+    radial-gradient(ellipse 40% 24% at 22% 100%, #15171A 0%, transparent 72%),
+    radial-gradient(ellipse 30% 36% at 62% 100%, #000 0%, transparent 70%),
+    radial-gradient(ellipse 36% 20% at 90% 100%, #26292E 0%, transparent 72%);
+  --ink-a: radial-gradient(ellipse 80% 55% at 22% -6%, rgba(10,63,168,.5) 0%, transparent 68%);
+  --ink-b: radial-gradient(ellipse 50% 70% at 90% 40%, #2C3036 0%, transparent 70%);
+  --ink-c: radial-gradient(ellipse 70% 45% at 40% 110%, rgba(5,7,12,.75) 0%, transparent 70%);
+  --ink-d: radial-gradient(ellipse 30% 40% at 8% 70%, #26292E 0%, transparent 70%);
+  --blob: rgba(10,63,168,.32);
+  --blob-w: 58%; --blob-h: 50%; --blob-x: -10%; --blob-y: -18%;
+  --wisp: rgba(8,9,11,.7);
+  --wisp-w: 48%; --wisp-h: 60%; --wisp-x: 58%; --wisp-y: 40%;
+  --dur-a: 67s; --dur-b: 49s;
 }
-/* Each zone gets its own light-pool placement so the surface feels varied */
-.hero { --x1: 88%; --y1: 12%; --x2: 6%; --y2: 100%; --x3: 22%; --y3: 40%; }
-#services { --x1: 8%; --y1: 20%; --x2: 92%; --y2: 70%; }
-#how { --x1: 14%; --y1: 90%; --x2: 90%; --y2: 20%; --x3: 60%; --y3: 50%; }
-#promise { --x1: 90%; --y1: 20%; --x2: 10%; --y2: 80%; }
-#area { --x1: 80%; --y1: 85%; --x2: 10%; --y2: 12%; --x3: 70%; --y3: 40%; }
-#request { --x1: 12%; --y1: 60%; --x2: 85%; --y2: 25%; }
-#faq { --x1: 88%; --y1: 18%; --x2: 14%; --y2: 96%; --x3: 50%; --y3: 60%; }
-#join { --x1: 86%; --y1: 30%; --x2: 10%; --y2: 78%; }
-.site-footer { --x1: 85%; --y1: 100%; --x2: 10%; --y2: 100%; --x3: 30%; --y3: 60%; }
-#jobs-others-turn-down { --x1: 92%; --y1: 18%; --x2: 6%; --y2: 86%; }
+#services {
+  --bleed-top:
+    radial-gradient(ellipse 28% 30% at 20% 0%, #111317 0%, transparent 72%),
+    radial-gradient(ellipse 36% 38% at 60% 0%, #000 0%, transparent 70%),
+    radial-gradient(ellipse 32% 22% at 92% 0%, #2C3036 0%, transparent 72%);
+  --bleed-bot:
+    radial-gradient(ellipse 32% 42% at 18% 100%, rgba(10,63,168,.42) 0%, transparent 72%),
+    radial-gradient(ellipse 24% 28% at 48% 100%, #000 0%, transparent 70%),
+    radial-gradient(ellipse 44% 36% at 84% 100%, rgba(6,42,115,.5) 0%, transparent 72%);
+  --ink-a: radial-gradient(ellipse 60% 80% at 8% 30%, #2A2D32 0%, transparent 70%);
+  --ink-b: radial-gradient(ellipse 90% 40% at 80% 100%, rgba(5,7,12,.8) 0%, transparent 70%);
+  --ink-c: radial-gradient(ellipse 40% 50% at 100% 10%, rgba(6,42,115,.28) 0%, transparent 70%);
+  --ink-d: radial-gradient(ellipse 35% 35% at 48% 50%, #26292E 0%, transparent 70%);
+  --blob: rgba(38,41,46,.85);
+  --blob-w: 50%; --blob-h: 64%; --blob-x: 55%; --blob-y: 30%;
+  --wisp: rgba(10,63,168,.18);
+  --wisp-w: 36%; --wisp-h: 40%; --wisp-x: 72%; --wisp-y: -8%;
+  --dur-a: 77s; --dur-b: 58s;
+}
+#how {
+  --bleed-top:
+    radial-gradient(ellipse 34% 44% at 16% 0%, rgba(10,63,168,.6) 0%, transparent 72%),
+    radial-gradient(ellipse 22% 26% at 50% 0%, #000 0%, transparent 70%),
+    radial-gradient(ellipse 46% 38% at 86% 0%, rgba(10,63,168,.7) 0%, transparent 72%);
+  --bleed-bot:
+    radial-gradient(ellipse 38% 32% at 24% 100%, #1C1E22 0%, transparent 72%),
+    radial-gradient(ellipse 30% 48% at 58% 100%, #000 0%, transparent 70%),
+    radial-gradient(ellipse 34% 24% at 90% 100%, #1C1E22 0%, transparent 72%);
+  --ink-a: radial-gradient(ellipse 70% 85% at 82% 40%, rgba(10,63,168,.9) 0%, transparent 70%);
+  --ink-b: radial-gradient(ellipse 55% 60% at 4% 85%, rgba(0,0,0,.88) 0%, transparent 68%);
+  --ink-c: radial-gradient(ellipse 50% 35% at 40% 0%, rgba(20,80,200,.4) 0%, transparent 70%);
+  --ink-d: conic-gradient(from 40deg at 70% 70%, transparent 0 50%, rgba(6,42,115,.28) 64%, transparent 80%);
+  --blob: rgba(6,42,115,.55);
+  --blob-w: 64%; --blob-h: 72%; --blob-x: 42%; --blob-y: 8%;
+  --wisp: rgba(0,0,0,.65);
+  --wisp-w: 42%; --wisp-h: 55%; --wisp-x: -8%; --wisp-y: 50%;
+  --dur-a: 61s; --dur-b: 88s;
+}
+#promise {
+  --bleed-top:
+    radial-gradient(ellipse 40% 36% at 22% 0%, rgba(10,63,168,.4) 0%, transparent 72%),
+    radial-gradient(ellipse 26% 50% at 56% 0%, #000 0%, transparent 70%),
+    radial-gradient(ellipse 36% 26% at 88% 0%, #1C1E22 0%, transparent 72%);
+  --bleed-bot:
+    radial-gradient(ellipse 28% 28% at 10% 100%, #000 0%, transparent 70%),
+    radial-gradient(ellipse 42% 40% at 48% 100%, rgba(10,63,168,.35) 0%, transparent 72%),
+    radial-gradient(ellipse 32% 22% at 86% 100%, #15171A 0%, transparent 72%);
+  --ink-a: radial-gradient(ellipse 75% 50% at 70% -4%, rgba(10,63,168,.42) 0%, transparent 70%);
+  --ink-b: radial-gradient(ellipse 45% 80% at 6% 50%, #2C3036 0%, transparent 68%);
+  --ink-c: radial-gradient(ellipse 60% 40% at 50% 100%, rgba(5,7,12,.7) 0%, transparent 70%);
+  --ink-d: radial-gradient(ellipse 25% 30% at 90% 70%, #26292E 0%, transparent 70%);
+  --blob: rgba(44,48,54,.8);
+  --blob-w: 54%; --blob-h: 62%; --blob-x: -6%; --blob-y: 16%;
+  --wisp: rgba(10,63,168,.3);
+  --wisp-w: 50%; --wisp-h: 42%; --wisp-x: 48%; --wisp-y: -16%;
+  --dur-a: 70s; --dur-b: 53s;
+}
+#area {
+  --bleed-top:
+    radial-gradient(ellipse 26% 30% at 8% 0%, #000 0%, transparent 70%),
+    radial-gradient(ellipse 44% 42% at 46% 0%, rgba(10,63,168,.5) 0%, transparent 72%),
+    radial-gradient(ellipse 30% 24% at 88% 0%, #000 0%, transparent 70%);
+  --bleed-bot:
+    radial-gradient(ellipse 36% 36% at 16% 100%, #1C1E22 0%, transparent 72%),
+    radial-gradient(ellipse 28% 22% at 50% 100%, #000 0%, transparent 70%),
+    radial-gradient(ellipse 40% 44% at 82% 100%, #1C1E22 0%, transparent 72%);
+  --ink-a: radial-gradient(ellipse 100% 55% at 40% 90%, rgba(10,63,168,.88) 0%, transparent 72%);
+  --ink-b: radial-gradient(ellipse 60% 70% at 8% 10%, rgba(0,0,0,.85) 0%, transparent 68%);
+  --ink-c: radial-gradient(ellipse 35% 50% at 95% 40%, rgba(20,80,200,.45) 0%, transparent 70%);
+  --ink-d: conic-gradient(from 300deg at 60% 60%, transparent 0 58%, rgba(10,63,168,.18) 70%, transparent 84%);
+  --blob: rgba(10,63,168,.4);
+  --blob-w: 72%; --blob-h: 50%; --blob-x: 20%; --blob-y: 48%;
+  --wisp: rgba(0,0,0,.6);
+  --wisp-w: 40%; --wisp-h: 58%; --wisp-x: -6%; --wisp-y: -10%;
+  --dur-a: 84s; --dur-b: 63s;
+}
+#request {
+  --bleed-top:
+    radial-gradient(ellipse 38% 34% at 14% 0%, rgba(10,63,168,.38) 0%, transparent 72%),
+    radial-gradient(ellipse 24% 22% at 52% 0%, #000 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 84% 0%, rgba(6,42,115,.32) 0%, transparent 72%);
+  --bleed-bot:
+    radial-gradient(ellipse 32% 44% at 20% 100%, rgba(10,63,168,.4) 0%, transparent 72%),
+    radial-gradient(ellipse 36% 26% at 58% 100%, #000 0%, transparent 70%),
+    radial-gradient(ellipse 30% 34% at 90% 100%, rgba(6,42,115,.35) 0%, transparent 72%);
+  /* Calmer field behind the form, with only a top-edge blue bleed */
+  --ink-a: radial-gradient(ellipse 85% 36% at 30% -8%, rgba(10,63,168,.34) 0%, transparent 70%);
+  --ink-b: radial-gradient(ellipse 50% 60% at 92% 80%, #24272C 0%, transparent 70%);
+  --ink-c: radial-gradient(ellipse 40% 40% at 10% 60%, #26292E 0%, transparent 70%);
+  --ink-d: radial-gradient(ellipse 30% 24% at 70% 20%, #2C3036 0%, transparent 70%);
+  --blob: rgba(38,41,46,.65);
+  --blob-w: 46%; --blob-h: 50%; --blob-x: 60%; --blob-y: 36%;
+  --wisp: rgba(10,63,168,.16);
+  --wisp-w: 54%; --wisp-h: 32%; --wisp-x: 8%; --wisp-y: -14%;
+  --dur-a: 90s; --dur-b: 71s;
+}
+#faq {
+  --bleed-top:
+    radial-gradient(ellipse 34% 46% at 18% 0%, rgba(10,63,168,.55) 0%, transparent 72%),
+    radial-gradient(ellipse 28% 24% at 55% 0%, #000 0%, transparent 70%),
+    radial-gradient(ellipse 38% 38% at 88% 0%, rgba(10,63,168,.45) 0%, transparent 72%);
+  --bleed-bot:
+    radial-gradient(ellipse 40% 30% at 26% 100%, #1C1E22 0%, transparent 72%),
+    radial-gradient(ellipse 26% 42% at 62% 100%, #000 0%, transparent 70%),
+    radial-gradient(ellipse 34% 22% at 92% 100%, #1C1E22 0%, transparent 72%);
+  --ink-a: radial-gradient(ellipse 65% 90% at 8% 50%, rgba(6,42,115,.8) 0%, transparent 70%);
+  --ink-b: radial-gradient(ellipse 70% 50% at 90% 85%, rgba(0,0,0,.9) 0%, transparent 68%);
+  --ink-c: radial-gradient(ellipse 40% 40% at 60% 10%, rgba(10,63,168,.5) 0%, transparent 70%);
+  --ink-d: conic-gradient(from 110deg at 20% 20%, transparent 0 48%, rgba(20,80,200,.18) 62%, transparent 80%);
+  --blob: rgba(0,0,0,.55);
+  --blob-w: 58%; --blob-h: 64%; --blob-x: 48%; --blob-y: 28%;
+  --wisp: rgba(10,63,168,.36);
+  --wisp-w: 44%; --wisp-h: 70%; --wisp-x: -12%; --wisp-y: 8%;
+  --dur-a: 55s; --dur-b: 79s;
+}
+#join {
+  --bleed-top:
+    radial-gradient(ellipse 42% 36% at 24% 0%, rgba(10,63,168,.36) 0%, transparent 72%),
+    radial-gradient(ellipse 22% 28% at 60% 0%, #000 0%, transparent 70%),
+    radial-gradient(ellipse 36% 24% at 90% 0%, #26292E 0%, transparent 72%);
+  --bleed-bot:
+    radial-gradient(ellipse 30% 40% at 12% 100%, rgba(10,63,168,.45) 0%, transparent 72%),
+    radial-gradient(ellipse 40% 28% at 52% 100%, #000 0%, transparent 70%),
+    radial-gradient(ellipse 32% 44% at 86% 100%, rgba(6,42,115,.4) 0%, transparent 72%);
+  --ink-a: radial-gradient(ellipse 70% 50% at 18% 0%, rgba(10,63,168,.36) 0%, transparent 70%);
+  --ink-b: radial-gradient(ellipse 80% 45% at 70% 110%, rgba(5,7,12,.8) 0%, transparent 70%);
+  --ink-c: radial-gradient(ellipse 40% 70% at 95% 40%, #2C3036 0%, transparent 70%);
+  --ink-d: radial-gradient(ellipse 35% 35% at 40% 60%, #26292E 0%, transparent 70%);
+  --blob: rgba(44,48,54,.75);
+  --blob-w: 60%; --blob-h: 55%; --blob-x: 30%; --blob-y: 20%;
+  --wisp: rgba(10,63,168,.26);
+  --wisp-w: 48%; --wisp-h: 46%; --wisp-x: -8%; --wisp-y: -12%;
+  --dur-a: 66s; --dur-b: 92s;
+}
+.site-footer {
+  --bleed-top:
+    radial-gradient(ellipse 32% 42% at 10% 0%, rgba(10,63,168,.5) 0%, transparent 72%),
+    radial-gradient(ellipse 36% 26% at 50% 0%, #000 0%, transparent 70%),
+    radial-gradient(ellipse 34% 38% at 88% 0%, rgba(10,63,168,.45) 0%, transparent 72%);
+  --bleed-bot: radial-gradient(ellipse 80% 30% at 50% 100%, #000 0%, transparent 80%);
+  --ink-a: radial-gradient(ellipse 80% 70% at 8% 80%, rgba(10,63,168,.7) 0%, transparent 70%);
+  --ink-b: radial-gradient(ellipse 60% 50% at 90% 20%, rgba(0,0,0,.9) 0%, transparent 68%);
+  --ink-c: radial-gradient(ellipse 50% 40% at 50% 100%, rgba(6,42,115,.5) 0%, transparent 70%);
+  --ink-d: conic-gradient(from 250deg at 30% 80%, transparent 0 60%, rgba(10,63,168,.16) 74%, transparent 88%);
+  --blob: rgba(6,42,115,.4);
+  --blob-w: 64%; --blob-h: 60%; --blob-x: -10%; --blob-y: 30%;
+  --wisp: rgba(0,0,0,.7);
+  --wisp-w: 42%; --wisp-h: 50%; --wisp-x: 62%; --wisp-y: -8%;
+  --dur-a: 74s; --dur-b: 57s;
+}
+
 
 /* ---------- Buttons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .85rem 1.5rem; border-radius: 999px; font: 800 1.1rem/1 var(--font-gothic); letter-spacing: .01em; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .15s, filter .15s, box-shadow .15s, background-color .15s, border-color .15s, color .15s; }
@@ -402,7 +593,7 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--accent-ctl); w
 
 
 /* ---------- Featured: The jobs others turn down ---------- */
-#jobs-others-turn-down { --x1: 92%; --y1: 18%; --x2: 6%; --y2: 86%; padding-block: clamp(3.75rem, 7vw, 5.75rem); }
+#jobs-others-turn-down.featured { padding-block: clamp(3.75rem, 7vw, 5.75rem); }
 .featured-panel { position: relative; overflow: hidden; max-width: 58rem; margin-inline: auto; padding: clamp(1.75rem, 4vw, 3rem) clamp(1.5rem, 4.5vw, 3.25rem); display: grid; grid-template-columns: 1fr minmax(150px, 200px); align-items: center; column-gap: clamp(1rem, 3vw, 2rem); }
 .featured-panel::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, #0A3FA8, #2EC5F0 55%, #8FEFFF); }
 .featured-crest { grid-column: 2; grid-row: 1 / span 4; position: relative; width: 100%; aspect-ratio: 1; color: var(--accent); pointer-events: none; }
