@@ -2,7 +2,7 @@
 
 Single-page static site. No build step, no dependencies (Google Fonts only: Lobster Two + Grenze Gotisch, with system fallbacks).
 
-Tagline: "Services in Confidence."
+Tagline: "Solutions and Services in Confidence."
 
 ## Look and feel
 - Background: two dark tones that bleed into each other like smoke — `zone-blue` (cobalt/royal blue melting into black) and `zone-gray` (rich charcoal). All text is light silver on dark. Teal and lime are reserved for small glints, edges, focus rings and buttons. Fades are irregular (offset gradients, a grain, drifting ink-blobs) and respect `prefers-reduced-motion`.
